@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio build notes | Ravi Mananga</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <style>
+    body { font-family: system-ui, sans-serif; color: #13293d; line-height: 1.6; }
+    h1, h2 { color: #13293d; }
+    .url-box { background: #f2f8fb; border-left: 4px solid #1f5f8b; padding: 1rem 1.25rem; }
+    td code, li code { color: #1f5f8b; }
+    th { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main class="container py-5" style="max-width: 1000px;">
+    <h1 class="mb-1">Portfolio build notes</h1>
+    <p class="text-muted">Ravi Mananga, BSc (Hons) Computing with Cloud, TU Dublin</p>
+
+    <section class="mb-5">
+      <h2 class="h4">Live website</h2>
+      <div class="url-box">
+        <p class="mb-1"><strong>Hosted on GitHub Pages:</strong></p>
+        <p class="mb-1"><a href="https://ravimananga44.github.io/portfolio/">https://ravimananga44.github.io/portfolio/</a></p>
+        <p class="mb-0"><strong>Source code:</strong>
+          <a href="https://github.com/ravimananga44/portfolio">https://github.com/ravimananga44/portfolio</a></p>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="h4">Page sections</h2>
+      <p>All content sits on one page, in this order: Hero, About me, Education (with module grades),
+        Projects, Experience, Skills &amp; achievements, Contact me, Hobbies &amp; interests. Hobbies come last,
+        as the brief suggests, because employers need the career content first.</p>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="h4">Bootstrap components used</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered align-top">
+          <thead class="table-light">
+            <tr><th scope="col">Component</th><th scope="col">Where it's used</th><th scope="col">Why (UX principle and lecture)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Navbar with collapse and toggler</td><td>Sticky top menu linking to every section. Collapses to a menu button below 992px.</td><td>Balances visibility with screen space and uses compact navigation on mobile (Modern Web UX Design). Labels use everyday words (Nielsen: match between system and the real world).</td></tr>
+            <tr><td>Scrollspy</td><td>Highlights the current section in the navbar while scrolling.</td><td>Visibility of system status and recognition rather than recall (Usability Principles and Web UX).</td></tr>
+            <tr><td>Grid system (<code>container</code>, <code>row</code>, <code>col-12 col-md-6 col-lg-4</code>, <code>order-*</code>)</td><td>Every section. Project cards go 1, 2 then 3 per row. The hero photo moves above the text on phones.</td><td>Responsive design that keeps content priority on every device (Modern Web UX Design). Gutters create proximity and aligned columns create continuity (Gestalt Laws).</td></tr>
+            <tr><td>Buttons and button group</td><td>Hero actions, project filters, year selector for grades.</td><td>One filled primary button per area and outlined secondary buttons (UI Design Patterns: Clear Primary Actions; Gestalt: focal point).</td></tr>
+            <tr><td>Cards</td><td>Degree, Leaving Cert, grades panel, project cards, achievement card.</td><td>Matching cards signal items of the same type (Gestalt: similarity). Borders separate content from the background (figure/ground).</td></tr>
+            <tr><td>Badges</td><td>Project technology tags and grouped skills.</td><td>Short, scannable labels. Grouping skills by area uses proximity (Gestalt Laws).</td></tr>
+            <tr><td>Table (<code>table-responsive</code>, <code>table-sm</code>)</td><td>Module grades.</td><td>Grades are tabular data, so a table is the clearest form. It scrolls sideways on small screens instead of breaking the layout.</td></tr>
+            <tr><td>List group</td><td>Certifications.</td><td>Consistent, aligned list for a set of like items (Gestalt: similarity and continuity).</td></tr>
+            <tr><td>Tooltips</td><td>Each certification explains what it covers on hover or keyboard focus.</td><td>Help and documentation without cluttering the page (Nielsen heuristic 10; Usability Principles and Web UX lists tooltips as an example).</td></tr>
+            <tr><td>Collapse</td><td>"Show details" on every project card.</td><td>Progressive Disclosure: the summary first, full detail on request (UI Design Patterns). Keeps the page minimalist (Nielsen heuristic 8).</td></tr>
+            <tr><td>Accordion</td><td>"Other work experience" (kitchen porter role).</td><td>Progressive disclosure for less relevant experience, so the tech roles stay the focal point.</td></tr>
+            <tr><td>Modal</td><td>"Contact details" in the hero and "Open contact card" in Contact. Shows email and location, with a button to copy the email address.</td><td>Required by the brief. Contact info is one click away from anywhere on the page (Nielsen: flexibility and efficiency of use).</td></tr>
+            <tr><td>Forms and validation states (<code>is-valid</code>, <code>is-invalid</code>, <code>invalid-feedback</code>)</td><td>Contact form.</td><td>Inline validation with messages beside each field (Modern Web UX Design). Required Field Marker pattern (UI Design Patterns). <code>type="email"</code> and autocomplete reduce errors (Nielsen: error prevention).</td></tr>
+            <tr><td>Alerts</td><td>Form result: red alert if fields need fixing, green alert when the email draft opens.</td><td>Error and success states, and helping users recognise and recover from errors (Modern Web UX Design; Nielsen heuristic 9).</td></tr>
+            <tr><td>Toast</td><td>Confirms when the email address has been copied.</td><td>Visibility of system status: the user knows the copy worked (Nielsen heuristic 1).</td></tr>
+            <tr><td>Utilities (spacing, flex, <code>gap</code>, <code>visually-hidden-focusable</code>, <code>sticky-top</code>)</td><td>Throughout, including a "Skip to content" link for keyboard users.</td><td>White space for grouping and hierarchy (Gestalt) and keyboard accessibility (Modern Web UX Design: accessibility).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="h4">JavaScript features (separate from Bootstrap's built-in behaviour)</h2>
+      <p>All custom code is in <code>js/script.js</code>. Features 1 and 2 generate content dynamically from data.</p>
+      <div class="table-responsive">
+        <table class="table table-bordered align-top">
+          <thead class="table-light">
+            <tr><th scope="col">#</th><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col">UX reasoning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Project cards and filter</strong><br><span class="badge text-bg-primary">Dynamic content</span></td><td>Project data is stored in a JavaScript array and the cards are built from it. Filter buttons (Cloud &amp; security, Web, Networking, UX design) rebuild the grid with only matching projects, and a live line reads "Showing 1 of 5 projects". The "Show details" button text changes to "Hide details" when open.</td><td>Employers can go straight to what's relevant to them (Nielsen: flexibility and efficiency of use). The count is announced to screen readers through <code>aria-live</code> (Modern Web UX Design: dynamic content must be communicated to assistive technologies).</td></tr>
+            <tr><td>2</td><td><strong>Module grades explorer</strong><br><span class="badge text-bg-primary">Dynamic content</span></td><td>Year 1 to Year 4 buttons fill the grades table from a data object and write a summary, for example "12 modules completed, 4 at grade B or above". Year 4 shows modules in progress.</td><td>Showing one year at a time avoids a 37-row table (Progressive Disclosure; Nielsen: aesthetic and minimalist design). The summary gives the key fact first.</td></tr>
+            <tr><td>3</td><td><strong>Contact form checks</strong></td><td>Checks each field when the user leaves it and re-checks while they fix it. The email must match a valid pattern and the message must be at least 10 characters. A live counter shows characters used out of 500. On a valid submit it builds a pre-filled email (subject and body) and opens the user's email app, since GitHub Pages has no server.</td><td>Inline, timely validation with specific messages (Modern Web UX Design: forms). Errors are prevented early and explained clearly (Nielsen heuristics 5 and 9). Focus moves to the first field that needs fixing.</td></tr>
+            <tr><td>4</td><td><strong>Copy to clipboard</strong></td><td>A button in the contact modal copies the email address using the Clipboard API. The button briefly reads "Copied" and a toast confirms it. If copying fails, the toast tells the user to copy manually.</td><td>Saves retyping and prevents typos (error prevention). Feedback confirms the action (visibility of system status).</td></tr>
+            <tr><td>5</td><td><strong>Back to top, footer year and mobile menu</strong></td><td>A back-to-top button appears after scrolling 600px. The footer year updates automatically. The mobile menu closes after a link is tapped.</td><td>User control and freedom on a long single page (Nielsen heuristic 3). Closing the menu stops it covering content on phones.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="h4">Design choices</h2>
+      <ul>
+        <li><strong>Simplicity first (Gestalt: Prägnanz).</strong> One typeface (IBM Plex Sans), one accent colour (steel blue) and plenty of white space.</li>
+        <li><strong>Colour.</strong> The hero background matches the light blue behind my photo, and the photo sits in a round frame, like a LinkedIn profile picture. Everything else uses shades of the same blue, with white and a light blue-grey for alternating sections.</li>
+        <li><strong>Focal point.</strong> My name is the largest text on the page, and "See my projects" is the only filled button in the hero.</li>
+        <li><strong>Accessibility.</strong> Alt text on the photo, one <code>h1</code> with headings in order, a label on every input, a visible focus outline, colour contrast above 4.5:1 for text, and smooth scrolling turned off for users who prefer reduced motion.</li>
+        <li><strong>Responsive.</strong> Tested at phone (390px), tablet (768px) and desktop (1366px) widths in Chrome DevTools.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="h4">Files</h2>
+      <ul class="mb-0">
+        <li><code>index.html</code>: the portfolio page</li>
+        <li><code>css/style.css</code>: custom styles on top of Bootstrap</li>
+        <li><code>js/script.js</code>: all JavaScript features</li>
+        <li><code>images/ravi.jpg</code>: profile photo</li>
+        <li><code>components.html</code>: this page</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

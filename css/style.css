@@ -1,0 +1,166 @@
+/* ==========================================================
+   Ravi Mananga portfolio – custom styles on top of Bootstrap 5
+   Palette taken from the light blue background of my photo
+   ========================================================== */
+:root {
+  --ink: #13293d;      /* headings and body text */
+  --steel: #1f5f8b;    /* buttons and links */
+  --sky: #add8e6;      /* hero background, matches the photo */
+  --mist: #f2f8fb;     /* alternate section background */
+  --slate: #52657a;    /* secondary text */
+  --line: #d6e4ec;     /* borders */
+
+  /* Point Bootstrap's own variables at my colours */
+  --bs-body-font-family: "IBM Plex Sans", system-ui, sans-serif;
+  --bs-body-color: var(--ink);
+  --bs-link-color-rgb: 31, 95, 139;
+  --bs-primary: #1f5f8b;
+  --bs-primary-rgb: 31, 95, 139;
+  --bs-border-color: var(--line);
+  --bs-secondary-color: var(--slate);
+}
+
+body { line-height: 1.6; }
+h1, h2, h3, h4, h5, h6 { color: var(--ink); }
+p, li { max-width: 70ch; }          /* readable line length */
+.text-muted { color: var(--slate) !important; }
+
+/* Buttons use my steel blue */
+.btn-primary {
+  --bs-btn-bg: var(--steel); --bs-btn-border-color: var(--steel);
+  --bs-btn-hover-bg: #174a6d; --bs-btn-hover-border-color: #174a6d;
+  --bs-btn-active-bg: #174a6d; --bs-btn-active-border-color: #174a6d;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--steel); --bs-btn-border-color: var(--steel);
+  --bs-btn-hover-bg: var(--steel); --bs-btn-hover-border-color: var(--steel);
+  --bs-btn-active-bg: var(--steel); --bs-btn-active-border-color: var(--steel);
+}
+
+/* Clear keyboard focus for every interactive element */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible,
+.form-control:focus {
+  outline: 3px solid #f2a900;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.skip-link {
+  position: absolute; top: .5rem; left: .5rem; z-index: 2000;
+  background: var(--steel); color: #fff; padding: .5rem 1rem; border-radius: .25rem;
+}
+
+/* Navbar: active link from scrollspy */
+.navbar .nav-link { color: var(--slate); }
+.navbar .nav-link.active { color: var(--steel); font-weight: 600; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: var(--sky);
+  padding: 4.5rem 0;
+}
+.hero-role { font-weight: 500; color: var(--ink); margin-bottom: .5rem; }
+.hero-name {
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.hero-lead { font-size: 1.2rem; margin-top: 1rem; }
+.hero-meta { color: var(--ink); }
+.hero-photo {
+  /* Round profile picture, like a LinkedIn photo */
+  display: block;
+  margin: 0 auto;
+  width: 240px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid #fff;
+  box-shadow: 0 6px 20px rgba(19, 41, 61, .15);
+}
+
+/* ---------- Sections ---------- */
+.section { padding: 4.5rem 0; }
+.section-alt { background: var(--mist); }
+.section-title { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; }
+.section-intro { color: var(--slate); }
+
+.card { border-color: var(--line); }
+
+.fact-panel {
+  border-left: 4px solid var(--steel);
+  padding: 1.25rem 1.5rem;
+  background: var(--mist);
+}
+.fact-list li { display: flex; gap: .75rem; margin-bottom: .6rem; }
+.fact-list i { color: var(--steel); }
+
+/* ---------- Grades table ---------- */
+.grade {
+  display: inline-block; min-width: 2.6rem; text-align: center;
+  font-weight: 600; border: 1px solid var(--line); border-radius: .25rem;
+  padding: .1rem .4rem; background: #fff;
+}
+
+/* ---------- Projects ---------- */
+.project-card { border-top: 4px solid var(--steel); }
+.project-card .project-when { color: var(--slate); font-size: .9rem; }
+.tag {
+  background: var(--mist); color: var(--ink); border: 1px solid var(--line);
+  font-weight: 500; margin: 0 .3rem .3rem 0;
+}
+
+/* ---------- Experience timeline (a real sequence of dates) ---------- */
+.timeline { border-left: 2px solid var(--line); margin-left: .4rem; padding-left: 1.75rem; }
+.timeline-item { position: relative; margin-bottom: 2.25rem; }
+.timeline-item::before {
+  content: ""; position: absolute; left: -2.2rem; top: .35rem;
+  width: .9rem; height: .9rem; border-radius: 50%;
+  background: var(--steel); border: 3px solid var(--mist);
+}
+.timeline-date { font-weight: 600; color: var(--steel); margin-bottom: .25rem; }
+
+/* ---------- Skills ---------- */
+.skill-list dt { font-weight: 600; margin-top: 1rem; }
+.skill-list dd { margin: .4rem 0 0; }
+.skill {
+  background: #fff; color: var(--ink); border: 1px solid var(--line);
+  font-weight: 500; font-size: .9rem; margin: 0 .35rem .35rem 0; padding: .45em .7em;
+}
+
+/* ---------- Contact ---------- */
+.contact-list li { display: flex; gap: .75rem; margin-bottom: .6rem; }
+.contact-list i { color: var(--steel); }
+.required { color: #b42318; }
+.contact-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .75rem 0; border-bottom: 1px solid var(--line);
+}
+.contact-row:last-child { border-bottom: 0; }
+
+/* ---------- Interests ---------- */
+.interest i { font-size: 1.75rem; color: var(--steel); display: block; margin-bottom: .5rem; }
+
+/* ---------- Footer & back to top ---------- */
+.footer { background: var(--ink); color: #fff; padding: 1.5rem 0; font-size: .9rem; }
+.back-to-top {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 1030;
+  width: 3rem; height: 3rem; border-radius: 50%;
+  display: none; align-items: center; justify-content: center;
+}
+.back-to-top.show { display: flex; }
+
+/* Smooth scrolling, unless the user prefers reduced motion */
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* Mobile tweaks */
+@media (max-width: 767.98px) {
+  .hero { padding: 2.5rem 0 3rem; }
+  .hero-photo { width: 160px; height: 160px; border-width: 4px; }
+  .section { padding: 3rem 0; }
+}

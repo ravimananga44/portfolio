@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ravi Mananga | Computing with Cloud, TU Dublin</title>
+  <meta name="description" content="Portfolio of Ravi Mananga, final-year Computing with Cloud student at TU Dublin.">
+
+  <!-- Bootstrap 5, Bootstrap Icons and IBM Plex Sans -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80" tabindex="0">
+
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Navigation ===== -->
+  <nav id="mainNav" class="navbar navbar-expand-lg sticky-top bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#home">Ravi Mananga</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks"
+              aria-controls="navLinks" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#interests">Interests</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ===== 1. Hero ===== -->
+    <header id="home" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-12 col-md-7 order-2 order-md-1">
+            <p class="hero-role">Final-year Computing with Cloud student, TU Dublin</p>
+            <h1 class="hero-name">Ravi Mananga</h1>
+            <p class="hero-lead">I work where cloud infrastructure, security and automation meet, and I care about
+              building systems that are secure, reliable and easy for people to use.</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a href="#projects" class="btn btn-primary btn-lg">See my projects</a>
+              <button type="button" class="btn btn-outline-primary btn-lg" data-bs-toggle="modal" data-bs-target="#contactModal">
+                Contact details
+              </button>
+            </div>
+            <p class="hero-meta mt-4 mb-0"><i class="bi bi-geo-alt" aria-hidden="true"></i> Dublin, Ireland
+              <span class="mx-2" aria-hidden="true">|</span> Graduating 2027</p>
+          </div>
+          <div class="col-12 col-md-5 order-1 order-md-2 text-center">
+            <img src="images/ravi.jpg" class="hero-photo" width="400" height="400"
+                 alt="Portrait of Ravi Mananga in a dark shirt against a light blue background">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== 2. About ===== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-12 col-lg-7">
+            <h2 class="section-title">About me</h2>
+            <p>I'm a final-year student at TU Dublin, specialising in cloud. The modules I've enjoyed most are the
+              ones where infrastructure, security and automation overlap, like Private Cloud Architecture,
+              Information Security and IT Scripting &amp; Automation. They led straight into my final year project
+              on keeping secrets and identities safe across on-prem servers and the cloud.</p>
+            <p>Curiosity is what drives me. I like learning how and why things work, which is why I took computer
+              science for my Leaving Cert. I enjoy problems with no obvious answer, where you test options against
+              real scenarios before deciding.</p>
+            <p class="mb-0">I'm a relationship-first person. I do my best work where communication is clear and
+              people help each other succeed, and in a team I usually facilitate, making sure everyone gets a say.</p>
+          </div>
+          <div class="col-12 col-lg-5">
+            <div class="fact-panel">
+              <h3 class="h6 fw-semibold mb-3">Quick facts</h3>
+              <ul class="list-unstyled fact-list mb-0">
+                <li><i class="bi bi-mortarboard" aria-hidden="true"></i> BSc (Hons) Computing with Cloud, 2022 to 2027</li>
+                <li><i class="bi bi-briefcase" aria-hidden="true"></i> Commercial experience at a cleantech advisory firm</li>
+                <li><i class="bi bi-people" aria-hidden="true"></i> Elected class rep and Student Council member</li>
+                <li><i class="bi bi-translate" aria-hidden="true"></i> English (native) and French (fluent)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. Education ===== -->
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="row g-4">
+          <div class="col-12 col-lg-5">
+            <div class="card">
+              <div class="card-body">
+                <h3 class="h5 card-title mb-1">BSc (Hons) Computing with Cloud</h3>
+                <p class="text-muted mb-3">TU Dublin, 2022 to 2027 (expected)</p>
+                <p class="mb-0"><strong>Final year project:</strong> Secure Workload Identity, Secrets &amp; Key
+                  Management for a Hybrid College Environment.</p>
+              </div>
+            </div>
+            <div class="card mt-4">
+              <div class="card-body">
+                <h3 class="h5 card-title mb-1">Leaving Certificate</h3>
+                <p class="text-muted mb-2">Pobalscoil Iosolde, Palmerstown, 2016 to 2022</p>
+                <p class="mb-0">400 points</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Module grades: filled in by JavaScript (feature 2) -->
+          <div class="col-12 col-lg-7">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">Modules and grades</h3>
+                <div class="btn-group flex-wrap mb-3" role="group" aria-label="Choose a year">
+                  <button type="button" class="btn btn-outline-primary year-btn" data-year="1">Year 1</button>
+                  <button type="button" class="btn btn-outline-primary year-btn" data-year="2">Year 2</button>
+                  <button type="button" class="btn btn-outline-primary year-btn" data-year="3">Year 3</button>
+                  <button type="button" class="btn btn-outline-primary year-btn active" data-year="4">Year 4</button>
+                </div>
+                <p id="gradeSummary" class="text-muted small" aria-live="polite"></p>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th scope="col">Module</th><th scope="col" class="text-end">Grade</th></tr></thead>
+                    <tbody id="gradeTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. Projects ===== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-intro">Coursework, team projects and challenges from second year to final year.
+          Filter by area to find what's relevant to you.</p>
+
+        <!-- Filter buttons: handled by JavaScript (feature 1) -->
+        <div class="d-flex flex-wrap gap-2 mb-2" role="group" aria-label="Filter projects">
+          <button type="button" class="btn btn-sm btn-primary filter-btn" data-filter="all">All</button>
+          <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="cloud">Cloud &amp; security</button>
+          <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="web">Web</button>
+          <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="networking">Networking</button>
+          <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="ux">UX design</button>
+        </div>
+        <p id="projectCount" class="text-muted small mb-4" aria-live="polite"></p>
+
+        <div id="projectGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- ===== 5. Experience ===== -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <ol class="timeline list-unstyled">
+          <li class="timeline-item">
+            <p class="timeline-date">January 2026 to June 2026</p>
+            <h3 class="h5 mb-1">On-Campus Internship Programme</h3>
+            <p class="text-muted mb-2">TU Dublin</p>
+            <ul>
+              <li>Hands-on work across Azure cloud administration, Red Hat Linux system administration, and private
+                cloud and virtualisation, covering both cloud and on-premises infrastructure.</li>
+              <li>Mapped and automated a business process using Robotic Process Automation (RPA), and completed an
+                AI at Work workshop.</li>
+              <li>Designed user personas and storyboards in Figma to understand user pain points.</li>
+              <li>Rotated across several technical areas, adapting quickly to new tools and environments.</li>
+            </ul>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-date">July 2025 to March 2026</p>
+            <h3 class="h5 mb-1">Capital Markets Analyst</h3>
+            <p class="text-muted mb-2">Artane Partners, Dublin</p>
+            <ul>
+              <li>Researched and evaluated companies in hydrogen, energy storage, industrial decarbonisation and
+                electrification to build the firm's deal pipeline.</li>
+              <li>Led investor outreach on a live equity raise for an AI-driven AgTech hardware company, building
+                relationships with VCs, climate funds, family offices and growth equity investors.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="accordion mt-4" id="otherWork">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#otherWorkBody" aria-expanded="false" aria-controls="otherWorkBody">
+                Other work experience
+              </button>
+            </h3>
+            <div id="otherWorkBody" class="accordion-collapse collapse" data-bs-parent="#otherWork">
+              <div class="accordion-body">
+                <h4 class="h6 mb-1">Kitchen Porter, Leonardo Hotel, Dublin</h4>
+                <p class="text-muted small mb-2">2021 to 2025</p>
+                <ul class="mb-0">
+                  <li>Worked reliably in a fast-paced kitchen, keeping standards high during busy service while
+                    balancing work with full-time study.</li>
+                  <li>Part of a close-knit team keeping service running smoothly during high-pressure shifts.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. Skills & achievements ===== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title">Skills &amp; achievements</h2>
+        <div class="row g-5">
+          <div class="col-12 col-lg-7">
+            <h3 class="h5 mb-3">Technical skills</h3>
+            <dl class="skill-list">
+              <dt>Cloud &amp; infrastructure</dt>
+              <dd><span class="badge skill">AWS (IAM, S3, DynamoDB)</span><span class="badge skill">Well-Architected Framework</span><span class="badge skill">Microsoft Azure</span><span class="badge skill">Kubernetes</span><span class="badge skill">Private cloud &amp; virtualisation</span><span class="badge skill">Linux (Red Hat, Ubuntu)</span></dd>
+              <dt>DevOps &amp; automation</dt>
+              <dd><span class="badge skill">Git (feature-branch workflow)</span><span class="badge skill">Bash scripting</span><span class="badge skill">RPA</span></dd>
+              <dt>Networking &amp; security</dt>
+              <dd><span class="badge skill">Cisco (VLANs, NAT, ACLs, routing)</span><span class="badge skill">Packet Tracer</span><span class="badge skill">Identity, secrets &amp; key management</span></dd>
+              <dt>Data &amp; databases</dt>
+              <dd><span class="badge skill">Python (pandas, NumPy, matplotlib)</span><span class="badge skill">SQL</span><span class="badge skill">DynamoDB</span><span class="badge skill">Supabase</span><span class="badge skill">Relational data modelling</span></dd>
+              <dt>Development</dt>
+              <dd><span class="badge skill">HTML</span><span class="badge skill">CSS</span><span class="badge skill">JavaScript</span><span class="badge skill">Bootstrap</span></dd>
+              <dt>Tools</dt>
+              <dd><span class="badge skill">Figma</span><span class="badge skill">Microsoft Office</span></dd>
+            </dl>
+          </div>
+          <div class="col-12 col-lg-5">
+            <h3 class="h5 mb-3">Certifications</h3>
+            <ul class="list-group mb-4">
+              <li class="list-group-item d-flex align-items-center gap-2">
+                <i class="bi bi-patch-check text-primary" aria-hidden="true"></i>
+                <span tabindex="0" data-bs-toggle="tooltip" data-bs-title="Training badge from the AWS Academy Cloud Foundations course">AWS Academy Graduate, Cloud Foundations</span>
+              </li>
+              <li class="list-group-item d-flex align-items-center gap-2">
+                <i class="bi bi-patch-check text-primary" aria-hidden="true"></i>
+                <span tabindex="0" data-bs-toggle="tooltip" data-bs-title="Red Hat's introductory Linux system administration course">Red Hat System Administration I</span>
+              </li>
+              <li class="list-group-item d-flex align-items-center gap-2">
+                <i class="bi bi-patch-check text-primary" aria-hidden="true"></i>
+                <span tabindex="0" data-bs-toggle="tooltip" data-bs-title="Cisco Networking Academy course on the Internet of Things">Cisco Introduction to IoT</span>
+              </li>
+            </ul>
+            <h3 class="h5 mb-3">Achievements</h3>
+            <div class="card">
+              <div class="card-body">
+                <h4 class="h6 mb-1">Class Representative &amp; Student Council Member</h4>
+                <p class="text-muted small mb-2">TU Dublin, 2025 to 2026</p>
+                <p class="mb-0">Elected to bring classmates' concerns to academic staff and the Student Council.
+                  Worked with staff on assignments, timetables and campus facilities, including getting extra
+                  microwaves in the canteen.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. Contact ===== -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Contact me</h2>
+        <div class="row g-5">
+          <div class="col-12 col-lg-5">
+            <p>I'm open to graduate roles in cloud, infrastructure and security. The quickest way to reach me is
+              by email.</p>
+            <ul class="list-unstyled contact-list">
+              <li><i class="bi bi-envelope" aria-hidden="true"></i>
+                <a href="mailto:ravimananga44@gmail.com">ravimananga44@gmail.com</a></li>
+              <li><i class="bi bi-geo-alt" aria-hidden="true"></i> Dublin, Ireland</li>
+            </ul>
+            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#contactModal">
+              Open contact card
+            </button>
+          </div>
+
+          <!-- Contact form: checked by JavaScript (feature 3) -->
+          <div class="col-12 col-lg-7">
+            <form id="contactForm" class="card card-body" novalidate>
+              <p class="small text-muted">Fields marked <span class="required">*</span> are required.</p>
+              <div class="mb-3">
+                <label for="nameInput" class="form-label">Your name <span class="required">*</span></label>
+                <input type="text" class="form-control" id="nameInput" autocomplete="name" required>
+                <div class="invalid-feedback">Enter your name.</div>
+              </div>
+              <div class="mb-3">
+                <label for="emailInput" class="form-label">Your email <span class="required">*</span></label>
+                <input type="email" class="form-control" id="emailInput" autocomplete="email" required>
+                <div class="invalid-feedback">Enter an email address like name@example.com.</div>
+              </div>
+              <div class="mb-3">
+                <label for="messageInput" class="form-label">Message <span class="required">*</span></label>
+                <textarea class="form-control" id="messageInput" rows="5" maxlength="500" required
+                          aria-describedby="charCount"></textarea>
+                <div class="d-flex justify-content-between">
+                  <div class="invalid-feedback">Write a message of at least 10 characters.</div>
+                  <small id="charCount" class="text-muted ms-auto">0 / 500</small>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary align-self-start">Send message</button>
+              <div id="formStatus" class="mt-3" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. Interests ===== -->
+    <section id="interests" class="section">
+      <div class="container">
+        <h2 class="section-title">Hobbies &amp; interests</h2>
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <div class="interest">
+              <i class="bi bi-dribbble" aria-hidden="true"></i>
+              <h3 class="h6">Football</h3>
+              <p class="mb-0">I play with my local team.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="interest">
+              <i class="bi bi-activity" aria-hidden="true"></i>
+              <h3 class="h6">Strength training</h3>
+              <p class="mb-0">Committed to steady, long-term progress.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="interest">
+              <i class="bi bi-puzzle" aria-hidden="true"></i>
+              <h3 class="h6">Strategy games</h3>
+              <p class="mb-0">I enjoy the planning and problem-solving.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>&copy; <span id="year"></span> Ravi Mananga</span>
+      <span>Built with Bootstrap 5</span>
+    </div>
+  </footer>
+
+  <!-- Back to top button: shown by JavaScript after scrolling -->
+  <a href="#home" id="backToTop" class="btn btn-primary back-to-top" aria-label="Back to top">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </a>
+
+  <!-- ===== Contact modal ===== -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="contactModalTitle">Contact details</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-3">Ravi Mananga, final-year Computing with Cloud student at TU Dublin.</p>
+          <div class="contact-row">
+            <div><small class="text-muted d-block">Email</small>
+              <a href="mailto:ravimananga44@gmail.com">ravimananga44@gmail.com</a></div>
+            <button type="button" class="btn btn-sm btn-outline-primary copy-btn" data-copy="ravimananga44@gmail.com">Copy email</button>
+          </div>
+          <div class="contact-row">
+            <div><small class="text-muted d-block">Location</small>Dublin, Ireland</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <a href="mailto:ravimananga44@gmail.com" class="btn btn-primary">Send an email</a>
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast used to confirm copying -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="copyToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite">
+      <div class="d-flex">
+        <div class="toast-body" id="copyToastText">Copied</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
