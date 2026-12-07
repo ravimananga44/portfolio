@@ -1,10 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d2025">
   <title>Ravi Mananga | Computing with Cloud, TU Dublin</title>
   <meta name="description" content="Portfolio of Ravi Mananga, final-year Computing with Cloud student at TU Dublin.">
+
+  <!-- Link preview when the URL is shared on LinkedIn, WhatsApp, etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ravi Mananga | Computing with Cloud, TU Dublin">
+  <meta property="og:description" content="Final-year Computing with Cloud student. Projects, experience and skills in cloud, infrastructure and security.">
+  <meta property="og:url" content="https://ravimananga44.github.io/portfolio/">
+  <meta property="og:image" content="https://ravimananga44.github.io/portfolio/images/ravi.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
   <!-- Bootstrap 5, Bootstrap Icons and IBM Plex Sans -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -15,65 +28,102 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80" tabindex="0">
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-root-margin="0px 0px -60%" tabindex="0">
 
   <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
-
-  <!-- ===== Navigation ===== -->
-  <nav id="mainNav" class="navbar navbar-expand-lg sticky-top bg-white border-bottom">
-    <div class="container">
-      <a class="navbar-brand fw-semibold" href="#home">Ravi Mananga</a>
+  <!-- ===== Navigation: left side bar on desktop, top bar on phones and tablets ===== -->
+  <nav id="mainNav" class="navbar navbar-expand-lg side-nav" aria-label="Sections">
+    <!-- Reading progress: a bar along the top on mobile, a line beside the links on desktop -->
+    <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+    <div class="container-fluid side-nav-inner">
+      <a class="navbar-brand" href="#home">
+        <span class="brand-name">Ravi Mananga</span>
+        <span class="brand-sub d-none d-lg-block">Computing with Cloud, TU Dublin</span>
+      </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks"
               aria-controls="navLinks" aria-expanded="false" aria-label="Open menu">
         <span class="navbar-toggler-icon"></span>
       </button>
+
+      <!-- Search the menu sections and page titles: handled by JavaScript (feature 6) -->
+      <form class="page-search" role="search" onsubmit="return false;">
+        <label for="pageSearch" class="visually-hidden">Search sections and projects</label>
+        <input type="search" id="pageSearch" class="form-control form-control-sm" placeholder="Search sections and projects" autocomplete="off">
+        <p id="searchStatus" class="search-status mb-0" aria-live="polite"></p>
+        <!-- Matching sections and titles, built by JavaScript -->
+        <div id="searchResults" class="search-results" hidden></div>
+      </form>
       <div class="collapse navbar-collapse" id="navLinks">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-          <li class="nav-item"><a class="nav-link" href="#interests">Interests</a></li>
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#home"><i class="bi bi-house" aria-hidden="true"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-person" aria-hidden="true"></i>About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects"><i class="bi bi-folder2-open" aria-hidden="true"></i>Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience"><i class="bi bi-briefcase" aria-hidden="true"></i>Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills"><i class="bi bi-tools" aria-hidden="true"></i>Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education"><i class="bi bi-mortarboard" aria-hidden="true"></i>Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact"><i class="bi bi-envelope" aria-hidden="true"></i>Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#interests"><i class="bi bi-heart" aria-hidden="true"></i>Interests</a></li>
         </ul>
+        <button type="button" class="btn btn-outline-primary btn-sm side-contact d-none d-lg-inline-block"
+                data-bs-toggle="modal" data-bs-target="#contactModal"><i class="bi bi-person-vcard me-1" aria-hidden="true"></i>Contact details</button>
       </div>
     </div>
   </nav>
 
+  <div class="page">
+
   <main id="main">
 
     <!-- ===== 1. Hero ===== -->
-    <header id="home" class="hero">
+    <header id="home" class="hero text-center">
       <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-12 col-md-7 order-2 order-md-1">
-            <p class="hero-role">Final-year Computing with Cloud student, TU Dublin</p>
-            <h1 class="hero-name">Ravi Mananga</h1>
-            <p class="hero-lead">I work where cloud infrastructure, security and automation meet, and I care about
-              building systems that are secure, reliable and easy for people to use.</p>
-            <div class="d-flex flex-wrap gap-2 mt-4">
-              <a href="#projects" class="btn btn-primary btn-lg">See my projects</a>
-              <button type="button" class="btn btn-outline-primary btn-lg" data-bs-toggle="modal" data-bs-target="#contactModal">
-                Contact details
-              </button>
-            </div>
-            <p class="hero-meta mt-4 mb-0"><i class="bi bi-geo-alt" aria-hidden="true"></i> Dublin, Ireland
-              <span class="mx-2" aria-hidden="true">|</span> Graduating 2027</p>
+        <img src="images/ravi-cutout.png" class="hero-photo" width="560" height="681"
+             alt="Portrait of Ravi Mananga in a dark shirt">
+        <p class="hero-role">Final-year Computing with Cloud student, TU Dublin</p>
+        <h1 class="hero-name">Ravi Mananga</h1>
+        <p class="hero-lead mx-auto">I work where cloud infrastructure, security and automation meet, and I care about
+          building systems that are secure, reliable and easy for people to use.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+          <a href="#projects" class="btn btn-primary btn-lg">See my projects</a>
+          <button type="button" class="btn btn-outline-primary btn-lg" data-bs-toggle="modal" data-bs-target="#contactModal">
+            Contact details
+          </button>
+        </div>
+        <p class="hero-meta mt-4 mb-0"><i class="bi bi-geo-alt" aria-hidden="true"></i> Dublin, Ireland
+          <span class="mx-2" aria-hidden="true">|</span> Graduating 2027</p>
+      </div>
+    </header>
+
+
+    <!-- ===== At a glance: short summary straight after the hero ===== -->
+    <section class="glance" aria-label="At a glance">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-6 col-lg-3 glance-item">
+            <i class="bi bi-mortarboard" aria-hidden="true"></i>
+            <p class="mb-0"><strong>BSc (Hons) Computing with Cloud</strong><br><span class="text-muted">TU Dublin, 2022 to 2027</span></p>
           </div>
-          <div class="col-12 col-md-5 order-1 order-md-2 text-center">
-            <img src="images/ravi.jpg" class="hero-photo" width="400" height="400"
-                 alt="Portrait of Ravi Mananga in a dark shirt against a light blue background">
+          <div class="col-6 col-lg-3 glance-item">
+            <i class="bi bi-briefcase" aria-hidden="true"></i>
+            <p class="mb-0"><strong>Capital Markets Analyst</strong><br><span class="text-muted">Artane Partners, 2025 to 2026</span></p>
+          </div>
+          <div class="col-6 col-lg-3 glance-item">
+            <i class="bi bi-people" aria-hidden="true"></i>
+            <p class="mb-0"><strong>Class rep</strong><br><span class="text-muted">and Student Council member</span></p>
+          </div>
+          <div class="col-6 col-lg-3 glance-item">
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <p class="mb-0"><strong>English and French</strong><br><span class="text-muted">Native and fluent</span></p>
           </div>
         </div>
       </div>
-    </header>
+    </section>
 
     <!-- ===== 2. About ===== -->
     <section id="about" class="section">
       <div class="container">
-        <div class="row g-5">
-          <div class="col-12 col-lg-7">
+        <div class="row gx-4 gy-5">
+          <div class="col-12 col-xl-9">
             <h2 class="section-title">About me</h2>
             <p>I'm a final-year student at TU Dublin, specialising in cloud. The modules I've enjoyed most are the
               ones where infrastructure, security and automation overlap, like Private Cloud Architecture,
@@ -85,71 +135,12 @@
             <p class="mb-0">I'm a relationship-first person. I do my best work where communication is clear and
               people help each other succeed, and in a team I usually facilitate, making sure everyone gets a say.</p>
           </div>
-          <div class="col-12 col-lg-5">
-            <div class="fact-panel">
-              <h3 class="h6 fw-semibold mb-3">Quick facts</h3>
-              <ul class="list-unstyled fact-list mb-0">
-                <li><i class="bi bi-mortarboard" aria-hidden="true"></i> BSc (Hons) Computing with Cloud, 2022 to 2027</li>
-                <li><i class="bi bi-briefcase" aria-hidden="true"></i> Commercial experience at a cleantech advisory firm</li>
-                <li><i class="bi bi-people" aria-hidden="true"></i> Elected class rep and Student Council member</li>
-                <li><i class="bi bi-translate" aria-hidden="true"></i> English (native) and French (fluent)</li>
-              </ul>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== 3. Education ===== -->
-    <section id="education" class="section section-alt">
-      <div class="container">
-        <h2 class="section-title">Education</h2>
-        <div class="row g-4">
-          <div class="col-12 col-lg-5">
-            <div class="card">
-              <div class="card-body">
-                <h3 class="h5 card-title mb-1">BSc (Hons) Computing with Cloud</h3>
-                <p class="text-muted mb-3">TU Dublin, 2022 to 2027 (expected)</p>
-                <p class="mb-0"><strong>Final year project:</strong> Secure Workload Identity, Secrets &amp; Key
-                  Management for a Hybrid College Environment.</p>
-              </div>
-            </div>
-            <div class="card mt-4">
-              <div class="card-body">
-                <h3 class="h5 card-title mb-1">Leaving Certificate</h3>
-                <p class="text-muted mb-2">Pobalscoil Iosolde, Palmerstown, 2016 to 2022</p>
-                <p class="mb-0">400 points</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Module grades: filled in by JavaScript (feature 2) -->
-          <div class="col-12 col-lg-7">
-            <div class="card h-100">
-              <div class="card-body">
-                <h3 class="h5 card-title">Modules and grades</h3>
-                <div class="btn-group flex-wrap mb-3" role="group" aria-label="Choose a year">
-                  <button type="button" class="btn btn-outline-primary year-btn" data-year="1">Year 1</button>
-                  <button type="button" class="btn btn-outline-primary year-btn" data-year="2">Year 2</button>
-                  <button type="button" class="btn btn-outline-primary year-btn" data-year="3">Year 3</button>
-                  <button type="button" class="btn btn-outline-primary year-btn active" data-year="4">Year 4</button>
-                </div>
-                <p id="gradeSummary" class="text-muted small" aria-live="polite"></p>
-                <div class="table-responsive">
-                  <table class="table table-sm align-middle mb-0">
-                    <thead><tr><th scope="col">Module</th><th scope="col" class="text-end">Grade</th></tr></thead>
-                    <tbody id="gradeTable"></tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 4. Projects ===== -->
-    <section id="projects" class="section">
+    <!-- ===== 3. Projects ===== -->
+    <section id="projects" class="section section-alt">
       <div class="container">
         <h2 class="section-title">Projects</h2>
         <p class="section-intro">Coursework, team projects and challenges from second year to final year.
@@ -163,14 +154,14 @@
           <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="networking">Networking</button>
           <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="ux">UX design</button>
         </div>
-        <p id="projectCount" class="text-muted small mb-4" aria-live="polite"></p>
+        <p id="projectCount" class="text-muted small mb-4" aria-live="polite" tabindex="-1"></p>
 
         <div id="projectGrid" class="row g-4"></div>
       </div>
     </section>
 
-    <!-- ===== 5. Experience ===== -->
-    <section id="experience" class="section section-alt">
+    <!-- ===== 4. Experience ===== -->
+    <section id="experience" class="section">
       <div class="container">
         <h2 class="section-title">Experience</h2>
         <ol class="timeline list-unstyled">
@@ -224,26 +215,27 @@
       </div>
     </section>
 
-    <!-- ===== 6. Skills & achievements ===== -->
-    <section id="skills" class="section">
+    <!-- ===== 5. Skills & achievements ===== -->
+    <section id="skills" class="section section-alt">
       <div class="container">
         <h2 class="section-title">Skills &amp; achievements</h2>
-        <div class="row g-5">
+        <div class="row gx-4 gy-5">
           <div class="col-12 col-lg-7">
-            <h3 class="h5 mb-3">Technical skills</h3>
+            <h3 class="h5 mb-2">Technical skills</h3>
+            <p class="small text-muted mb-0">Skills in orange link to projects. Select one to see where I used it.</p>
             <dl class="skill-list">
               <dt>Cloud &amp; infrastructure</dt>
-              <dd><span class="badge skill">AWS (IAM, S3, DynamoDB)</span><span class="badge skill">Well-Architected Framework</span><span class="badge skill">Microsoft Azure</span><span class="badge skill">Kubernetes</span><span class="badge skill">Private cloud &amp; virtualisation</span><span class="badge skill">Linux (Red Hat, Ubuntu)</span></dd>
+              <dd><button type="button" class="badge skill skill-link" data-skill="aws" data-label="AWS (IAM, S3, DynamoDB)">AWS (IAM, S3, DynamoDB)</button><span class="badge skill">Well-Architected Framework</span><button type="button" class="badge skill skill-link" data-skill="azure" data-label="Microsoft Azure">Microsoft Azure</button><button type="button" class="badge skill skill-link" data-skill="kubernetes" data-label="Kubernetes">Kubernetes</button><span class="badge skill">Private cloud &amp; virtualisation</span><button type="button" class="badge skill skill-link" data-skill="linux" data-label="Linux (Red Hat, Ubuntu)">Linux (Red Hat, Ubuntu)</button></dd>
               <dt>DevOps &amp; automation</dt>
-              <dd><span class="badge skill">Git (feature-branch workflow)</span><span class="badge skill">Bash scripting</span><span class="badge skill">RPA</span></dd>
+              <dd><button type="button" class="badge skill skill-link" data-skill="git" data-label="Git (feature-branch workflow)">Git (feature-branch workflow)</button><button type="button" class="badge skill skill-link" data-skill="bash" data-label="Bash scripting">Bash scripting</button><span class="badge skill">RPA</span></dd>
               <dt>Networking &amp; security</dt>
-              <dd><span class="badge skill">Cisco (VLANs, NAT, ACLs, routing)</span><span class="badge skill">Packet Tracer</span><span class="badge skill">Identity, secrets &amp; key management</span></dd>
+              <dd><button type="button" class="badge skill skill-link" data-skill="cisco" data-label="Cisco (VLANs, NAT, ACLs, routing)">Cisco (VLANs, NAT, ACLs, routing)</button><button type="button" class="badge skill skill-link" data-skill="cisco" data-label="Packet Tracer">Packet Tracer</button><button type="button" class="badge skill skill-link" data-skill="secrets" data-label="Identity, secrets &amp; key management">Identity, secrets &amp; key management</button></dd>
               <dt>Data &amp; databases</dt>
-              <dd><span class="badge skill">Python (pandas, NumPy, matplotlib)</span><span class="badge skill">SQL</span><span class="badge skill">DynamoDB</span><span class="badge skill">Supabase</span><span class="badge skill">Relational data modelling</span></dd>
+              <dd><span class="badge skill">Python (pandas, NumPy, matplotlib)</span><span class="badge skill">SQL</span><span class="badge skill">DynamoDB</span><button type="button" class="badge skill skill-link" data-skill="supabase" data-label="Supabase">Supabase</button><button type="button" class="badge skill skill-link" data-skill="supabase" data-label="Relational data modelling">Relational data modelling</button></dd>
               <dt>Development</dt>
-              <dd><span class="badge skill">HTML</span><span class="badge skill">CSS</span><span class="badge skill">JavaScript</span><span class="badge skill">Bootstrap</span></dd>
+              <dd><button type="button" class="badge skill skill-link" data-skill="web" data-label="HTML">HTML</button><span class="badge skill">CSS</span><span class="badge skill">JavaScript</span><button type="button" class="badge skill skill-link" data-skill="web" data-label="Bootstrap">Bootstrap</button></dd>
               <dt>Tools</dt>
-              <dd><span class="badge skill">Figma</span><span class="badge skill">Microsoft Office</span></dd>
+              <dd><button type="button" class="badge skill skill-link" data-skill="figma" data-label="Figma">Figma</button><span class="badge skill">Microsoft Office</span></dd>
             </dl>
           </div>
           <div class="col-12 col-lg-5">
@@ -277,11 +269,61 @@
       </div>
     </section>
 
+    <!-- ===== 6. Education ===== -->
+    <section id="education" class="section">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="row g-4">
+          <div class="col-12 col-lg-5">
+            <div class="card">
+              <div class="card-body">
+                <h3 class="h5 card-title mb-1">BSc (Hons) Computing with Cloud</h3>
+                <p class="text-muted mb-3">TU Dublin, 2022 to 2027 (expected)</p>
+                <p class="mb-0"><strong>Final year project:</strong> Secure Workload Identity, Secrets &amp; Key
+                  Management for a Hybrid College Environment.</p>
+              </div>
+            </div>
+            <div class="card mt-4">
+              <div class="card-body">
+                <h3 class="h5 card-title mb-1">Leaving Certificate</h3>
+                <p class="text-muted mb-2">Pobalscoil Iosolde, Palmerstown, 2016 to 2022</p>
+                <p class="mb-0">400 points</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Module grades: filled in by JavaScript (feature 2) -->
+          <div class="col-12 col-lg-7">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">Modules and grades</h3>
+                <label for="moduleSearch" class="form-label small mb-1">Find a module across all years</label>
+                <input type="search" id="moduleSearch" class="form-control mb-3" placeholder="For example, cloud or security" autocomplete="off">
+                <div class="btn-group flex-wrap mb-3" role="group" aria-label="Choose a year">
+                  <button type="button" class="btn btn-outline-primary year-btn" data-year="1">Year 1</button>
+                  <button type="button" class="btn btn-outline-primary year-btn" data-year="2">Year 2</button>
+                  <button type="button" class="btn btn-outline-primary year-btn" data-year="3">Year 3</button>
+                  <button type="button" class="btn btn-outline-primary year-btn active" data-year="4">Year 4</button>
+                </div>
+                <p id="gradeSummary" class="text-muted small" aria-live="polite"></p>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-0">
+                    <thead id="gradeHead"><tr><th scope="col">Module</th><th scope="col" class="text-end">Grade</th></tr></thead>
+                    <tbody id="gradeTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== 7. Contact ===== -->
-    <section id="contact" class="section section-alt">
+    <section id="contact" class="section section-dark">
       <div class="container">
         <h2 class="section-title">Contact me</h2>
-        <div class="row g-5">
+        <div class="row gx-4 gy-5">
           <div class="col-12 col-lg-5">
             <p>I'm open to graduate roles in cloud, infrastructure and security. The quickest way to reach me is
               by email.</p>
@@ -290,7 +332,7 @@
                 <a href="mailto:ravimananga44@gmail.com">ravimananga44@gmail.com</a></li>
               <li><i class="bi bi-geo-alt" aria-hidden="true"></i> Dublin, Ireland</li>
             </ul>
-            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#contactModal">
+            <button type="button" class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#contactModal">
               Open contact card
             </button>
           </div>
@@ -363,6 +405,7 @@
       <span>Built with Bootstrap 5</span>
     </div>
   </footer>
+  </div><!-- /.page -->
 
   <!-- Back to top button: shown by JavaScript after scrolling -->
   <a href="#home" id="backToTop" class="btn btn-primary back-to-top" aria-label="Back to top">

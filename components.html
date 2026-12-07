@@ -22,17 +22,19 @@
       <h2 class="h4">Live website</h2>
       <div class="url-box">
         <p class="mb-1"><strong>Hosted on GitHub Pages:</strong></p>
-        <p class="mb-1"><a href="https://ravimananga44.github.io/portfolio/">https://ravimananga44.github.io/portfolio/</a></p>
+        <p class="mb-1"><a href="https://YOUR-GITHUB-USERNAME.github.io/portfolio/">https://YOUR-GITHUB-USERNAME.github.io/portfolio/</a></p>
         <p class="mb-0"><strong>Source code:</strong>
-          <a href="https://github.com/ravimananga44/portfolio">https://github.com/ravimananga44/portfolio</a></p>
+          <a href="https://github.com/YOUR-GITHUB-USERNAME/portfolio">https://github.com/YOUR-GITHUB-USERNAME/portfolio</a></p>
       </div>
     </section>
 
     <section class="mb-5">
       <h2 class="h4">Page sections</h2>
-      <p>All content sits on one page, in this order: Hero, About me, Education (with module grades),
-        Projects, Experience, Skills &amp; achievements, Contact me, Hobbies &amp; interests. Hobbies come last,
-        as the brief suggests, because employers need the career content first.</p>
+      <p>All content sits on one page, in this order: Hero, an "at a glance" strip, About me, Projects, Experience,
+        Skills &amp; achievements, Education (with module grades), Contact me, Hobbies &amp; interests.</p>
+      <p>The order follows what an employer looks for first. Projects and experience show what I've actually done,
+        so they come before module grades (Modern Web UX Design: content priority; Gestalt: visual hierarchy).
+        Hobbies come last, as the brief suggests.</p>
     </section>
 
     <section class="mb-5">
@@ -43,11 +45,11 @@
             <tr><th scope="col">Component</th><th scope="col">Where it's used</th><th scope="col">Why (UX principle and lecture)</th></tr>
           </thead>
           <tbody>
-            <tr><td>Navbar with collapse and toggler</td><td>Sticky top menu linking to every section. Collapses to a menu button below 992px.</td><td>Balances visibility with screen space and uses compact navigation on mobile (Modern Web UX Design). Labels use everyday words (Nielsen: match between system and the real world).</td></tr>
+            <tr><td>Navbar with collapse and toggler</td><td>On desktop (992px and up) it's a fixed menu down the left-hand side with a "Contact details" button. Every link has a Bootstrap Icon beside its label (for example a house for Home, a briefcase for Experience), and Home takes the user straight back to the top. On phones and tablets it becomes a sticky top bar that collapses to a menu button.</td><td>Balances visibility with screen space and uses compact navigation on mobile (Modern Web UX Design). Labels use everyday words and familiar icons, which the Usability Principles lecture gives as an example of match between system and the real world. Icons always sit next to a text label so nobody has to guess what they mean (recognition rather than recall). Home is a quick way back to the start (user control and freedom).</td></tr>
             <tr><td>Scrollspy</td><td>Highlights the current section in the navbar while scrolling.</td><td>Visibility of system status and recognition rather than recall (Usability Principles and Web UX).</td></tr>
-            <tr><td>Grid system (<code>container</code>, <code>row</code>, <code>col-12 col-md-6 col-lg-4</code>, <code>order-*</code>)</td><td>Every section. Project cards go 1, 2 then 3 per row. The hero photo moves above the text on phones.</td><td>Responsive design that keeps content priority on every device (Modern Web UX Design). Gutters create proximity and aligned columns create continuity (Gestalt Laws).</td></tr>
+            <tr><td>Grid system (<code>container</code>, <code>row</code>, <code>col-12 col-md-6 col-lg-4</code>, <code>order-*</code>)</td><td>Every section. Project cards go 1, 2 then 3 per row. The hero is centred, with the photo above my name on every screen size.</td><td>Responsive design that keeps content priority on every device (Modern Web UX Design). Gutters create proximity and aligned columns create continuity (Gestalt Laws).</td></tr>
             <tr><td>Buttons and button group</td><td>Hero actions, project filters, year selector for grades.</td><td>One filled primary button per area and outlined secondary buttons (UI Design Patterns: Clear Primary Actions; Gestalt: focal point).</td></tr>
-            <tr><td>Cards</td><td>Degree, Leaving Cert, grades panel, project cards, achievement card.</td><td>Matching cards signal items of the same type (Gestalt: similarity). Borders separate content from the background (figure/ground).</td></tr>
+            <tr><td>Cards</td><td>Degree, Leaving Cert, grades panel, project cards, achievement card, contact form. The Final Year Project is a wide featured card with its details always showing.</td><td>Matching cards signal items of the same type (Gestalt: similarity). The featured card breaks the pattern on purpose so my strongest project is the focal point (Gestalt: focal point). Borders separate content from the background (figure/ground).</td></tr>
             <tr><td>Badges</td><td>Project technology tags and grouped skills.</td><td>Short, scannable labels. Grouping skills by area uses proximity (Gestalt Laws).</td></tr>
             <tr><td>Table (<code>table-responsive</code>, <code>table-sm</code>)</td><td>Module grades.</td><td>Grades are tabular data, so a table is the clearest form. It scrolls sideways on small screens instead of breaking the layout.</td></tr>
             <tr><td>List group</td><td>Certifications.</td><td>Consistent, aligned list for a set of like items (Gestalt: similarity and continuity).</td></tr>
@@ -66,18 +68,19 @@
 
     <section class="mb-5">
       <h2 class="h4">JavaScript features (separate from Bootstrap's built-in behaviour)</h2>
-      <p>All custom code is in <code>js/script.js</code>. Features 1 and 2 generate content dynamically from data.</p>
+      <p>All custom code is in <code>js/script.js</code>. Features 1, 2 and 6 generate content dynamically.</p>
       <div class="table-responsive">
         <table class="table table-bordered align-top">
           <thead class="table-light">
             <tr><th scope="col">#</th><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col">UX reasoning</th></tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td><strong>Project cards and filter</strong><br><span class="badge text-bg-primary">Dynamic content</span></td><td>Project data is stored in a JavaScript array and the cards are built from it. Filter buttons (Cloud &amp; security, Web, Networking, UX design) rebuild the grid with only matching projects, and a live line reads "Showing 1 of 5 projects". The "Show details" button text changes to "Hide details" when open.</td><td>Employers can go straight to what's relevant to them (Nielsen: flexibility and efficiency of use). The count is announced to screen readers through <code>aria-live</code> (Modern Web UX Design: dynamic content must be communicated to assistive technologies).</td></tr>
-            <tr><td>2</td><td><strong>Module grades explorer</strong><br><span class="badge text-bg-primary">Dynamic content</span></td><td>Year 1 to Year 4 buttons fill the grades table from a data object and write a summary, for example "12 modules completed, 4 at grade B or above". Year 4 shows modules in progress.</td><td>Showing one year at a time avoids a 37-row table (Progressive Disclosure; Nielsen: aesthetic and minimalist design). The summary gives the key fact first.</td></tr>
+            <tr><td>1</td><td><strong>Project cards and filter</strong><br><span class="badge text-bg-primary">Dynamic content</span></td><td>Project data is stored in a JavaScript array and the cards are built from it. Filter buttons (Cloud &amp; security, Web, Networking, UX design) rebuild the grid with only matching projects, and a live line reads "Showing 1 of 5 projects". The "Show details" button text changes to "Hide details" when open.<br><br><strong>Skill links:</strong> skill badges shown in orange (for example Microsoft Azure or Kubernetes) are buttons. Selecting one scrolls to Projects and shows only the projects that used that skill, with a "Show all projects" link to undo it.<br><br><strong>Empty state:</strong> if a filter ever matches nothing, the grid shows "No projects in this area yet" with a "Show all projects" button.</td><td>Employers can go straight to what's relevant to them (Nielsen: flexibility and efficiency of use). The count is announced to screen readers through <code>aria-live</code> (Modern Web UX Design: dynamic content must be communicated to assistive technologies). Skill links connect two sections that look alike, so badges and tags that look similar also behave similarly (Gestalt: similarity). The undo link and the empty state give users a way back and never leave them at a dead end (Nielsen: user control and freedom).</td></tr>
+            <tr><td>2</td><td><strong>Module grades explorer</strong><br><span class="badge text-bg-primary">Dynamic content</span></td><td>Year 1 to Year 4 buttons fill the grades table from a data object and write a summary, for example "12 modules completed, 4 at grade B or above". Year 4 shows modules in progress.<br><br><strong>Module search:</strong> typing in "Find a module across all years" filters every year at once and adds a Year column, for example "cloud" returns 5 modules. If nothing matches, the table suggests trying a shorter word. Clearing the box returns to the chosen year.</td><td>Showing one year at a time avoids a 37-row table (Progressive Disclosure; Nielsen: aesthetic and minimalist design). The summary gives the key fact first. Search means employers don't need to remember which year a module was in (Nielsen: recognition rather than recall; flexibility and efficiency of use). The no-results message explains what to do next (help users recover from errors).</td></tr>
             <tr><td>3</td><td><strong>Contact form checks</strong></td><td>Checks each field when the user leaves it and re-checks while they fix it. The email must match a valid pattern and the message must be at least 10 characters. A live counter shows characters used out of 500. On a valid submit it builds a pre-filled email (subject and body) and opens the user's email app, since GitHub Pages has no server.</td><td>Inline, timely validation with specific messages (Modern Web UX Design: forms). Errors are prevented early and explained clearly (Nielsen heuristics 5 and 9). Focus moves to the first field that needs fixing.</td></tr>
             <tr><td>4</td><td><strong>Copy to clipboard</strong></td><td>A button in the contact modal copies the email address using the Clipboard API. The button briefly reads "Copied" and a toast confirms it. If copying fails, the toast tells the user to copy manually.</td><td>Saves retyping and prevents typos (error prevention). Feedback confirms the action (visibility of system status).</td></tr>
-            <tr><td>5</td><td><strong>Back to top, footer year and mobile menu</strong></td><td>A back-to-top button appears after scrolling 600px. The footer year updates automatically. The mobile menu closes after a link is tapped.</td><td>User control and freedom on a long single page (Nielsen heuristic 3). Closing the menu stops it covering content on phones.</td></tr>
+            <tr><td>5</td><td><strong>Reading progress bar, back to top, footer year and mobile menu</strong></td><td>A thin orange bar (along the top on phones, down the edge of the side menu on desktop) fills as the user scrolls, showing how far through the page they are. A back-to-top button appears after scrolling 600px. The footer year updates automatically. The mobile menu closes after a link is tapped.</td><td>The progress bar shows position on a long single page (Nielsen: visibility of system status). Back to top gives user control and freedom (Nielsen heuristic 3). Closing the menu stops it covering content on phones.</td></tr>
+            <tr><td>6</td><td><strong>Search sections and titles</strong><br><span class="badge text-bg-primary">Dynamic content</span></td><td>A "Search sections and projects" box sits under my name in the side menu (and in the top bar on phones). It searches only the menu section names and the titles on the page: projects, jobs, qualifications, certifications, skill groups and interests. As the user types, a list appears with each result's section icon and a tag showing which section it's in (for example "Luggage Tracker, Projects" or "Football, Interests"). Choosing a result scrolls straight to it. If a project is hidden by a filter, the filter resets so the card shows, and if a title is inside a closed panel, such as "Other work experience", the panel opens. Enter picks the top result, the arrow keys move through the list and Esc clears it. If nothing matches, it suggests searching for a section name or project title.</td><td>Searching titles instead of every word keeps results short and relevant, so employers can jump to what they're looking for (Nielsen: flexibility and efficiency of use; recognition rather than recall). Results use the same icons and section names as the menu (Gestalt: similarity; Nielsen: consistency and standards). The results count and "Showing Luggage Tracker" message confirm what happened (visibility of system status), and Esc gives an easy way out (user control and freedom).</td></tr>
           </tbody>
         </table>
       </div>
@@ -86,10 +89,15 @@
     <section class="mb-5">
       <h2 class="h4">Design choices</h2>
       <ul>
-        <li><strong>Simplicity first (Gestalt: Prägnanz).</strong> One typeface (IBM Plex Sans), one accent colour (steel blue) and plenty of white space.</li>
-        <li><strong>Colour.</strong> The hero background matches the light blue behind my photo, and the photo sits in a round frame, like a LinkedIn profile picture. Everything else uses shades of the same blue, with white and a light blue-grey for alternating sections.</li>
+        <li><strong>Simplicity first (Gestalt: Prägnanz).</strong> One typeface (IBM Plex Sans), one accent colour (orange) and plenty of space between sections.</li>
+        <li><strong>Colour.</strong> A dark charcoal background with off-white text and one orange accent, used only for things you can act on or that show where you are: buttons, links, the active menu item, the progress bar, skill links and the featured project. Orange buttons use dark text, because white on orange is too low in contrast. A soft orange glow behind the photo in the hero is the one bold moment, and the Contact section is a full orange band so the place to get in touch stands out (Gestalt: focal point and figure/ground). The photo's background was removed so it sits directly on the page.</li>
         <li><strong>Focal point.</strong> My name is the largest text on the page, and "See my projects" is the only filled button in the hero.</li>
         <li><strong>Accessibility.</strong> Alt text on the photo, one <code>h1</code> with headings in order, a label on every input, a visible focus outline, colour contrast above 4.5:1 for text, and smooth scrolling turned off for users who prefer reduced motion.</li>
+        <li><strong>Side navigation on desktop.</strong> The section list stays visible the whole time, and the active section is marked with an orange line. The reading progress runs down the edge of the menu, so position and progress sit together (Nielsen: visibility of system status; recognition rather than recall). On smaller screens it becomes a top bar to save space (Modern Web UX Design: balance visibility with screen space).</li>
+        <li><strong>"At a glance" strip.</strong> Four short facts directly under the hero (degree, commercial role, class rep, languages) give a quick overview before the detail further down (Progressive Disclosure: overview first).</li>
+        <li><strong>Orange contact band.</strong> The Contact section uses the orange accent as its background with dark text, while the form sits on a dark card. The change of background marks it clearly as the place to act (Gestalt: figure/ground and focal point).</li>
+        <li><strong>Link preview and favicon.</strong> Open Graph tags mean that when the link is shared on LinkedIn or WhatsApp it shows my photo, name and a one-line description. An "RM" favicon identifies the browser tab (match between the system and the real world: it looks right where employers will actually see it).</li>
+        <li><strong>Patterns left out on purpose.</strong> Breadcrumbs (a one-page site has no hierarchy to show), Hover Controls (phones have no hover, and the lecture warns desktop patterns may not suit mobile) and Lazy Registration (there's nothing to sign up for). Patterns are reusable solutions, not compulsory rules (UI Design Patterns).</li>
         <li><strong>Responsive.</strong> Tested at phone (390px), tablet (768px) and desktop (1366px) widths in Chrome DevTools.</li>
       </ul>
     </section>
@@ -101,6 +109,7 @@
         <li><code>css/style.css</code>: custom styles on top of Bootstrap</li>
         <li><code>js/script.js</code>: all JavaScript features</li>
         <li><code>images/ravi.jpg</code>: profile photo</li>
+        <li><code>images/favicon.svg</code> and <code>images/apple-touch-icon.png</code>: browser and phone icons</li>
         <li><code>components.html</code>: this page</li>
       </ul>
     </section>
