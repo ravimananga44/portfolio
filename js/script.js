@@ -1,7 +1,7 @@
 /* ==========================================================
    Ravi Mananga portfolio – JavaScript features
-   1. Project cards built from data, with filter buttons
-      (plus skill badges that filter projects, and an empty state)
+   1. Project cards built from data
+      (skill badges show only the projects that used that skill, with an empty state)
    2. Module grades explorer by year, with a search box
    3. Contact form checks, character counter and email draft
    4. Copy contact details to the clipboard
@@ -9,12 +9,11 @@
    6. Search the menu sections and the titles on the page
    ========================================================== */
 
-/* ---------- Feature 1: projects (dynamic content + filter) ---------- */
+/* ---------- Feature 1: projects (dynamic content + skill links) ---------- */
 const projects = [
   {
     title: "Final Year Project: Secure Workload Identity, Secrets & Key Management",
     when: "Year 4, in progress",
-    category: "cloud",
     featured: true,
     summary: "How should a college running Kubernetes across on-prem Ubuntu servers and the cloud manage passwords, API keys and identities?",
     details: "I'm comparing cloud-native, self-hosted and hybrid approaches against real risk scenarios, such as a compromised workload or a departing admin. Each option is measured on time to revoke access, blast radius, audit coverage, cost and admin effort, to recommend what a small IT team can realistically sustain.",
@@ -24,7 +23,6 @@ const projects = [
   {
     title: "Transforming Healthcare Innovation Challenge",
     when: "2025, team challenge",
-    category: "cloud",
     summary: "Designed and pitched a hospital dashboard app addressing a real-world healthcare challenge.",
     details: "Working in a team under the event's time limit, we built the concept and demonstrated working functionality on AWS. I learned several AWS services on the fly to get the demo running.",
     tags: ["AWS", "Teamwork", "Pitching"],
@@ -33,7 +31,6 @@ const projects = [
   {
     title: "Luggage Tracker",
     when: "Year 2, team project",
-    category: "web",
     summary: "A luggage-tracking platform where users track their bags and receive notifications.",
     details: "Built with Bash, Supabase, HTML/Bootstrap, Git and Azure, including relational data modelling with foreign keys across several product categories. When merge conflicts kept overwriting work, I introduced a feature-branch Git workflow with review before merging and wrote a walkthrough for the team. Conflicts dropped noticeably and we submitted on time.",
     tags: ["Bootstrap", "Supabase", "Bash", "Git", "Azure"],
@@ -42,7 +39,6 @@ const projects = [
   {
     title: "Network Design Coursework",
     when: "Years 2 and 3",
-    category: "networking",
     summary: "Designed and tested network topologies in Cisco Packet Tracer.",
     details: "Across Network Fundamentals, Routing & Switching Essentials and Advanced Routing & Switching, I configured VLANs, NAT, ACLs and routing, then tested each topology to confirm traffic flowed as designed.",
     tags: ["Cisco", "Packet Tracer", "VLANs", "ACLs"],
@@ -51,7 +47,6 @@ const projects = [
   {
     title: "User Personas and Storyboards",
     when: "On-campus internship, 2026",
-    category: "ux",
     summary: "Researched user pain points and turned them into personas and storyboards in Figma.",
     details: "The personas and storyboards were used to understand what end users struggle with and to shape better digital tools for them.",
     tags: ["Figma", "UX research"],
@@ -62,11 +57,9 @@ const projects = [
 const projectGrid = document.getElementById("projectGrid");
 const projectCount = document.getElementById("projectCount");
 
-// filter = a category ("all", "cloud"...) or a skill key; skillLabel is set when a skill badge was used
-function showProjects(filter, skillLabel) {
-  const list = skillLabel
-    ? projects.filter(p => p.skills.includes(filter))
-    : projects.filter(p => filter === "all" || p.category === filter);
+// With no skill, show every project. With a skill key (from a skill badge), show only projects that used it.
+function showProjects(skill, skillLabel) {
+  const list = skill ? projects.filter(p => p.skills.includes(skill)) : projects;
 
   // Empty state: never leave the user at a dead end
   if (list.length === 0) {
@@ -77,7 +70,8 @@ function showProjects(filter, skillLabel) {
           <button type="button" class="btn btn-sm btn-primary" id="showAllBtn">Show all projects</button>
         </div>
       </div>`;
-    projectCount.textContent = "No projects match this filter.";
+    projectCount.textContent = "No projects use this skill yet.";
+    projectCount.hidden = false;
     document.getElementById("showAllBtn").addEventListener("click", resetProjects);
     return;
   }
@@ -119,13 +113,14 @@ function showProjects(filter, skillLabel) {
       </article>
     </div>`).join("");
 
-  // Tell the user (and screen readers) what is showing
+  // When a skill is chosen, say so (also read out by screen readers) and offer a way back
   if (skillLabel) {
     projectCount.innerHTML = `Showing ${list.length} of ${projects.length} projects using <strong>${skillLabel}</strong>.
       <button type="button" class="btn btn-link btn-sm p-0 align-baseline" id="clearSkill">Show all projects</button>`;
+    projectCount.hidden = false;
     document.getElementById("clearSkill").addEventListener("click", resetProjects);
   } else {
-    projectCount.textContent = `Showing ${list.length} of ${projects.length} projects`;
+    projectCount.hidden = true;
   }
 
   // Swap the button text when details open or close
@@ -136,41 +131,20 @@ function showProjects(filter, skillLabel) {
   });
 }
 
-// Highlight one filter button (or none, when a skill is being used)
-function setActiveFilter(activeBtn) {
-  document.querySelectorAll(".filter-btn").forEach(b => {
-    b.classList.replace("btn-primary", "btn-outline-primary");
-    b.setAttribute("aria-pressed", "false");
-  });
-  if (activeBtn) {
-    activeBtn.classList.replace("btn-outline-primary", "btn-primary");
-    activeBtn.setAttribute("aria-pressed", "true");
-  }
-}
-
 function resetProjects() {
-  setActiveFilter(document.querySelector('.filter-btn[data-filter="all"]'));
-  showProjects("all");
+  showProjects();
 }
-
-document.querySelectorAll(".filter-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    setActiveFilter(btn);
-    showProjects(btn.dataset.filter);
-  });
-});
 
 // Skill badges: show the projects that used that skill, then scroll to them
 document.querySelectorAll(".skill-link").forEach(badge => {
   badge.addEventListener("click", () => {
-    setActiveFilter(null);
     showProjects(badge.dataset.skill, badge.dataset.label);
     document.getElementById("projects").scrollIntoView();
     projectCount.focus();
   });
 });
 
-showProjects("all");
+showProjects();
 
 /* ---------- Feature 2: module grades by year (dynamic content) ---------- */
 const grades = {
@@ -330,7 +304,7 @@ document.querySelectorAll(".copy-btn").forEach(btn => {
 /* ---------- Bootstrap tooltips (need switching on with JS) ---------- */
 document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
 
-/* ---------- Feature 5: back to top + footer year ---------- */
+/* ---------- Feature 5: back to top, reading progress + footer year ---------- */
 const backToTop = document.getElementById("backToTop");
 const readProgress = document.getElementById("readProgress");
 window.addEventListener("scroll", () => {
@@ -420,7 +394,7 @@ function goToResult(item) {
   if (item.isSection) {
     target = document.getElementById(item.section);
   } else if (item.project !== undefined) {
-    resetProjects();                       // make sure the card is showing
+    resetProjects();                       // make sure the card is showing if a skill was chosen
     target = document.getElementById(`project-${item.project}`);
   } else {
     target = item.element;

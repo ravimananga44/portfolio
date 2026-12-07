@@ -143,18 +143,9 @@
     <section id="projects" class="section section-alt">
       <div class="container">
         <h2 class="section-title">Projects</h2>
-        <p class="section-intro">Coursework, team projects and challenges from second year to final year.
-          Filter by area to find what's relevant to you.</p>
+        <p class="section-intro">Coursework, team projects and challenges from second year to final year.</p>
 
-        <!-- Filter buttons: handled by JavaScript (feature 1) -->
-        <div class="d-flex flex-wrap gap-2 mb-2" role="group" aria-label="Filter projects">
-          <button type="button" class="btn btn-sm btn-primary filter-btn" data-filter="all">All</button>
-          <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="cloud">Cloud &amp; security</button>
-          <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="web">Web</button>
-          <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="networking">Networking</button>
-          <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="ux">UX design</button>
-        </div>
-        <p id="projectCount" class="text-muted small mb-4" aria-live="polite" tabindex="-1"></p>
+        <p id="projectCount" class="text-muted small mb-4" aria-live="polite" tabindex="-1" hidden></p>
 
         <div id="projectGrid" class="row g-4"></div>
       </div>

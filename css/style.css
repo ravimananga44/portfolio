@@ -209,13 +209,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible,
 
 .card { border-color: var(--line); }
 
-.fact-panel {
-  border-left: 4px solid var(--steel);
-  padding: 1.25rem 1.5rem;
-  background: var(--mist);
-}
-.fact-list li { display: flex; gap: .75rem; margin-bottom: .6rem; }
-.fact-list i { color: var(--steel); }
 
 /* ---------- Grades table ---------- */
 .grade {
